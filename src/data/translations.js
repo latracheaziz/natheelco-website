@@ -210,7 +210,7 @@ export const translations = {
         'وش هي شركة نثيل؟':
           'نثيل هي شركة متخصصة في تطوير وتنمية المشاريع والمساهمة في بناء شركات منظّمة وقابلة للنمو المستدام في منطقة حائل.',
         'وش المشاريع اللي تشتغلون عليها؟':
-          'عندنا عدة مشاريع مثل "أودن" و "هاجس" و "غالية"، ونركز على مجالات الأغذية والمشروبات والحلويات والضيافة.',
+          'عندنا عدة مشاريع مثل "بيكولوجي شوب" و "هاجس" و "غالية"، ونركز على مجالات الأغذية والمشروبات والحلويات والضيافة.',
         'وين مقركم الرئيسي؟':
           'مقرنا الأساسي في عروس الشمال حائل، ومنها ننطلق بمشاريعنا وتطلعاتنا نحو مختلف مناطق المملكة.',
         'وش يميز نثيل عن غيرها؟':
@@ -444,7 +444,7 @@ export const translations = {
         'What is Natheel?':
           'Natheel is a company specializing in venture building and development, fostering structured and sustainably scalable companies in the Ha’il region.',
         'What ventures are you working on?':
-          'We have multiple ventures including "ÖDÜN", "HAJISS", and "GHALIA", with a strong focus on food & beverage, specialty coffee, and luxury confectionery.',
+          'We have multiple ventures including "Bakeology Shop", "HAJISS", and "GHALIA", with a strong focus on food & beverage, specialty coffee, and luxury confectionery.',
         'Where is your headquarters?':
           'Our headquarters is located in Ha’il, Saudi Arabia, from where we launch our ventures across the Kingdom.',
         'What makes Natheel unique?':
@@ -738,11 +738,11 @@ export const translatedProjects = {
   ar: [
     {
       id: 1,
-      name: 'أودن بيديه',
+      name: 'بيكولوجي شوب',
       category: 'الأغذية والمشروبات',
-      shortDesc: 'معجنات تركية أصيلة ومشروبات تقليدية',
+      shortDesc: 'مخبوزات وحلويات بنكهات مبتكرة',
       description:
-        'علامة رائدة في تقديم أشهى المعجنات التركية والمشروبات التقليدية بنكهات أصيلة وجودة عالية. نقدم تجربة فريدة تجمع بين الوصفات التركية الأصيلة والابتكار في التقديم.',
+        'علامة متخصصة في تقديم المخبوزات والحلويات بنكهات مبتكرة وجودة عالية. نقدم تجربة فريدة تجمع بين الإتقان في التحضير والتقديم المميز.',
       status: 'نشط',
       location: 'حائل',
     },
@@ -770,11 +770,11 @@ export const translatedProjects = {
   en: [
     {
       id: 1,
-      name: 'ÖDÜN',
+      name: 'Bakeology Shop',
       category: 'Food & Beverage',
-      shortDesc: 'Authentic Turkish pastries & traditional drinks',
+      shortDesc: 'Innovative bakery creations & sweets',
       description:
-        'A leading brand offering delicious Turkish pastries and traditional beverages with authentic flavors and superior quality. We offer a unique experience combining authentic Turkish recipes with contemporary presentation.',
+        'A specialty brand offering delicious bakery creations and sweets with innovative flavors and superior quality. We offer a unique experience combining craftsmanship with distinctive presentation.',
       status: 'Active',
       location: 'Ha’il',
     },

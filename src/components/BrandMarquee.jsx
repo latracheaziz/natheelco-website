@@ -12,8 +12,8 @@ import {
 import { useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
-const brandsAr = ['أودن', 'هاجس', 'غالية'];
-const brandsEn = ['ÖDÜN', 'HAJISS', 'GHALIA'];
+const brandsAr = ['بيكولوجي شوب', 'هاجس', 'غالية'];
+const brandsEn = ['Bakeology Shop', 'HAJISS', 'GHALIA'];
 
 const BASE_SPEED = 3.2; // % of track per second
 

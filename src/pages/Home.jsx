@@ -10,13 +10,13 @@ import Counter from '../components/fx/Counter';
 import Reveal3D from '../components/fx/Reveal3D';
 import { projects } from '../data/projects';
 import { useLanguage } from '../context/LanguageContext';
-import odunProjectImage from '../../Screenshot_1128.png';
+import bakeologyProjectImage from '../../Screenshot_1128.png';
 
 const ease = [0.16, 1, 0.3, 1];
 
 const heroSlides = [
   '/office.jpg', // Natheel HQ — shown first
-  odunProjectImage,
+  bakeologyProjectImage,
   '/slides/ghalia.jpg',
   '/slides/hajiss.jpg',
   '/slides/building.jpg',

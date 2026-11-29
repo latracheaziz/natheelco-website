@@ -1,26 +1,26 @@
 // `pos` is a percentage position on the Hail map plane; `icon` maps to a lucide icon in MapPin.
-import odunProjectImage from '../../Screenshot_1128.png';
+import bakeologyProjectImage from '../../Screenshot_1128.png';
 
 export const projects = [
   {
     id: 1,
-    nameAr: 'أودون بيده',
-    nameEn: 'ODUN PIDE',
-    logo: 'أودن',
+    nameAr: 'بيكولوجي شوب',
+    nameEn: 'Bakeology Shop',
+    logo: 'بيكولوجي شوب',
     logoSize: 'text-3xl font-bold',
-    category: 'مطعم تركي',
-    categoryEn: 'Turkish Restaurant',
-    shortDesc: 'مطعم تركي',
+    category: 'متجر مخبوزات وحلويات',
+    categoryEn: 'Bakery & Sweets Shop',
+    shortDesc: 'متجر مخبوزات وحلويات',
     shortDescEn: '(Under Development)',
-    description: 'مطعم تركي ضمن محفظة مشاريع نثيل في حائل، قيد التطوير حاليًا.',
-    descriptionEn: 'A Turkish restaurant in the Natheel portfolio in Hail, currently under development.',
+    description: 'متجر مخبوزات وحلويات ضمن محفظة مشاريع نثيل في حائل، قيد التطوير حاليًا.',
+    descriptionEn: 'A bakery and sweets shop in the Natheel portfolio in Hail, currently under development.',
     year: '2027',
     status: 'قيد التطوير',
     statusEn: 'Under Development',
     location: 'حائل',
     locationEn: 'Hail',
-    image: odunProjectImage,
-    cover: odunProjectImage,
+    image: bakeologyProjectImage,
+    cover: bakeologyProjectImage,
     pos: { x: 38, y: 58 },
     icon: 'croissant',
     color: '#ffc9b9',
@@ -52,9 +52,9 @@ export const projects = [
 
   {
     id: 6,
-    nameAr: 'غاليا',
+    nameAr: 'غالية',
     nameEn: 'GHALIA',
-    logo: 'غاليا',
+    logo: 'غالية',
     logoSize: 'text-2xl font-bold',
     category: 'ضيافة ومطاعم',
     categoryEn: 'Hospitality & Restaurant',
