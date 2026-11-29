@@ -10,12 +10,13 @@ import Counter from '../components/fx/Counter';
 import Reveal3D from '../components/fx/Reveal3D';
 import { projects } from '../data/projects';
 import { useLanguage } from '../context/LanguageContext';
+import odunProjectImage from '../../Screenshot_1128.png';
 
 const ease = [0.16, 1, 0.3, 1];
 
 const heroSlides = [
   '/office.jpg', // Natheel HQ — shown first
-  '/slides/odun.webp',
+  odunProjectImage,
   '/slides/ghalia.jpg',
   '/slides/hajiss.jpg',
   '/slides/building.jpg',
@@ -48,7 +49,7 @@ const Home = () => {
   const portfolioStatus = [
     { value: '1', label: isEn ? 'Active Projects' : 'مشاريع قائمة' },
     { value: '2', label: isEn ? 'Projects Under Development' : 'قيد التطوير', isHighlight: true },
-    { value: '0', label: isEn ? 'Projects In Expansion' : 'مرحلة التوسع' },
+    { value: '0', label: isEn ? 'Projects in Expansion' : 'مرحلة التوسع' },
   ];
 
   // Hero scroll exit
@@ -279,10 +280,10 @@ const Home = () => {
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-heading font-[900] text-white leading-[1.2] mb-8 text-balance">
                 {isEn ? (
                   <>
-                    <RevealText text="We Develop Structured, Scalable Projects" immediate delay={0.35} stagger={0.06} />
+                    <RevealText text="We develop structured, scalable projects" immediate delay={0.35} stagger={0.06} />
                     <br />
                     <RevealText
-                      text="Designed for Sustainable Expansion and Growth"
+                      text="designed for sustainable growth and expansion."
                       immediate
                       delay={0.65}
                       stagger={0.06}
@@ -306,7 +307,7 @@ const Home = () => {
                 className="text-lg md:text-2xl text-white/90 leading-[1.8] max-w-2xl mb-12 font-medium"
               >
                 {isEn
-                  ? 'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and partners with complementary expertise.'
+                  ? 'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and collaborating with partners who bring complementary expertise.'
                   : 'في نثيل، نطوّر الأفكار الواعدة ونحوّلها إلى مشاريع منظّمة وقابلة للنمو والتوسّع، مستندين إلى خبرات تمتد لأكثر من ثلاثين عامًا، وشراكات تجمع تخصصات متكاملة.'}
               </motion.p>
 

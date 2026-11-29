@@ -54,21 +54,21 @@ const getStages = (isEn) =>
           id: 'stage1',
           number: '01',
           title: 'Idea Assessment',
-          text: 'We assess each project idea, market demand, and its potential for success to determine feasibility before starting.',
+          text: 'We assess each project idea, market needs, and its potential for success to ensure feasibility before moving forward.',
           color: '#3AA8BC',
         },
         {
           id: 'stage2',
           number: '02',
           title: 'Model Building',
-          text: 'We clearly define the project concept, business model, budget, and key performance indicators (KPIs).',
+          text: 'We define the project concept, business model, budget, and key performance indicators (KPIs).',
           color: '#5FD4E6',
         },
         {
           id: 'stage3',
           number: '03',
           title: 'Team Formation',
-          text: 'We assemble skilled teams to execute each project, establishing clear roles, responsibilities, and objectives to ensure operational continuity.',
+          text: 'We select qualified professionals to execute the project and define their roles, goals, and responsibilities to ensure continuity.',
           color: '#3AA8BC',
         },
         {
@@ -81,15 +81,15 @@ const getStages = (isEn) =>
         {
           id: 'stage5',
           number: '05',
-          title: 'Follow-up and Development',
-          text: 'We monitor project performance and continuously refine operations based on actual results and key performance indicators.',
+          title: 'Performance Monitoring and Development',
+          text: 'We monitor project performance and continuously refine the project based on actual results and key performance indicators.',
           color: '#3AA8BC',
         },
         {
           id: 'stage6',
           number: '06',
           title: 'Growth and Independence',
-          text: 'We gradually empower project teams with greater decision-making authority, guiding the project toward operational independence and sustainable growth.',
+          text: 'We gradually empower the team with greater decision-making authority, guiding the project toward operational independence and sustainable growth.',
           color: '#5FD4E6',
         },
       ]

@@ -259,10 +259,10 @@ export const translations = {
     // Home Page (Directly from User Prompt!)
     home: {
       heroBadge: 'Headquarters — Ha’il, Saudi Arabia',
-      heroTitle1: 'We Develop Structured, Scalable Projects',
-      heroTitle2: 'Designed for Sustainable Expansion and Growth',
+      heroTitle1: 'We develop structured, scalable projects',
+      heroTitle2: 'designed for sustainable growth and expansion.',
       heroSubtitle:
-        'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and partners with complementary expertise.',
+        'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and collaborating with partners who bring complementary expertise.',
       ctaExplore: 'Explore Our Ventures',
       ctaAbout: 'About Us',
       stats: [
@@ -279,9 +279,9 @@ export const translations = {
         whoWeAre: {
           label: 'Who We Are',
           eyebrow: 'Who We Are',
-          titleLine1: 'We Develop Structured, Scalable Projects',
-          titleLine2: 'Designed for Sustainable Expansion and Growth',
-          text: 'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and partners with complementary expertise.',
+          titleLine1: 'We develop structured, scalable projects',
+          titleLine2: 'designed for sustainable growth and expansion.',
+          text: 'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and collaborating with partners who bring complementary expertise.',
         },
         whatWeDo: {
           label: 'What We Do',
@@ -329,7 +329,7 @@ export const translations = {
       sliderEyebrow: 'About Natheel',
       sliderTitle: 'At Natheel',
       sliderSubtitle:
-        'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and partners with complementary expertise.',
+        'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and collaborating with partners who bring complementary expertise.',
 
       // Identity
       identityEyebrow: 'Our Purpose & Path',

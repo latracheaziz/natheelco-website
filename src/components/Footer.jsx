@@ -61,7 +61,7 @@ const Footer = () => {
               </div>
               <p className="text-white/90 text-base leading-relaxed max-w-xs font-medium">
                 {isEn
-                  ? 'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and partners with complementary expertise.'
+                  ? 'Natheel transforms promising ideas into structured, scalable ventures, leveraging over 30 years of experience and collaborating with partners who bring complementary expertise.'
                   : 'تعمل نثيل على تطوير الأفكار الواعدة وتحويلها إلى مشاريع منظمة وقابلة للتوسع، مستندةً إلى خبرات تمتد لأكثر من 30 عامًا.'}
               </p>
             </motion.div>

@@ -1,4 +1,6 @@
 // `pos` is a percentage position on the Hail map plane; `icon` maps to a lucide icon in MapPin.
+import odunProjectImage from '../../Screenshot_1128.png';
+
 export const projects = [
   {
     id: 1,
@@ -9,7 +11,7 @@ export const projects = [
     category: 'مطعم تركي',
     categoryEn: 'Turkish Restaurant',
     shortDesc: 'مطعم تركي',
-    shortDescEn: 'Turkish Restaurant',
+    shortDescEn: '(Under Development)',
     description: 'مطعم تركي ضمن محفظة مشاريع نثيل في حائل، قيد التطوير حاليًا.',
     descriptionEn: 'A Turkish restaurant in the Natheel portfolio in Hail, currently under development.',
     year: '2027',
@@ -17,8 +19,8 @@ export const projects = [
     statusEn: 'Under Development',
     location: 'حائل',
     locationEn: 'Hail',
-    image: '/slides/odun.webp',
-    cover: '/slides/odun.webp',
+    image: odunProjectImage,
+    cover: odunProjectImage,
     pos: { x: 38, y: 58 },
     icon: 'croissant',
     color: '#ffc9b9',
@@ -32,7 +34,7 @@ export const projects = [
     category: 'قهوة مختصة',
     categoryEn: 'Specialty Coffee',
     shortDesc: 'قهوة مختصة',
-    shortDescEn: 'Specialty Coffee',
+    shortDescEn: '(01/01/2027)',
     description: 'مقهى للقهوة المختصة ضمن محفظة مشاريع نثيل في حائل، ويخضع للافتتاح في 01/01/2027.',
     descriptionEn: 'A specialty coffee concept in the Natheel portfolio in Hail, scheduled to open on 01/01/2027.',
     website: 'https://www.hajiss.com/',
@@ -57,7 +59,7 @@ export const projects = [
     category: 'ضيافة ومطاعم',
     categoryEn: 'Hospitality & Restaurant',
     shortDesc: 'ضيافة ومطاعم',
-    shortDescEn: 'Hospitality & Restaurant',
+    shortDescEn: '(Under Development)',
     description: 'مشروع ضيافة ومطاعم ضمن محفظة مشاريع نثيل في حائل، قيد التطوير حاليًا.',
     descriptionEn: 'A hospitality and restaurant project in the Natheel portfolio in Hail, currently under development.',
     year: '2027',

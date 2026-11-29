@@ -58,9 +58,9 @@ const getPillars = (isEn) =>
         {
           id: 'team',
           index: '01',
-          title: 'Building an Empowered Team',
+          title: 'Building High-Performing Teams',
           detail:
-            'We recruit young talents and develop skills tailored to each project’s needs to ensure optimal performance. We foster a high-performance culture that drives our teams toward excellence at every stage of project development, supported by clearly defined goals and KPI-based incentives.',
+            "We recruit promising young talent and develop skills tailored to each project's needs. Through clear objectives, performance measures, and meaningful incentives, we build capable teams committed to excellence at every stage.",
           accent: '#3AA8BC',
           tags: ['Recruitment', 'Development', 'Performance'],
         },
@@ -69,7 +69,7 @@ const getPillars = (isEn) =>
           index: '02',
           title: 'Brand Identity and Growth',
           detail:
-            'We develop a cohesive visual identity for each project, supported by strategic marketing plans designed to establish a strong market presence and build lasting customer loyalty.',
+            'We develop a cohesive visual identity for each project, supported by strategic marketing plans that strengthen market presence and build lasting customer loyalty.',
           accent: '#2E8B9C',
           tags: ['Visual Identity', 'Marketing', 'Growth'],
         },
@@ -78,25 +78,25 @@ const getPillars = (isEn) =>
           index: '03',
           title: 'Our Projects',
           detail:
-            'We focus on developing high-performing service ventures, continuously optimizing operations to maximize efficiency, enhance profitability, and achieve sustainable growth.',
+            'We develop high-performing service ventures and continuously refine their operations to improve efficiency, strengthen profitability, and support sustainable growth.',
           accent: '#3AA8BC',
           tags: ['Efficiency', 'Profitability', 'Growth'],
         },
         {
           id: 'performance',
           index: '04',
-          title: 'Performance Management and Development',
+          title: 'Performance Measurement and Development',
           detail:
-            'We continuously monitor and evaluate performance using clearly defined KPIs that measure productivity, creativity, and commitment. By linking performance outcomes to meaningful incentives, we encourage professional development and motivate our teams to achieve and exceed their goals.',
+            'We continuously monitor and evaluate performance through clearly defined key performance indicators (KPIs) that measure productivity, creativity, and commitment. By linking results to meaningful incentives, we encourage professional development and motivate teams to achieve their goals.',
           accent: '#2E8B9C',
           tags: ['KPIs', 'Incentives', 'Continuous Improvement'],
         },
         {
           id: 'execution',
           index: '05',
-          title: 'Operational Excellence',
+          title: 'Precise Execution',
           detail:
-            'We execute our projects with precision and professionalism, ensuring full compliance with applicable regulations and standards. Every operational stage is guided by a commitment to quality, while maintaining the flexibility to adapt to evolving market conditions and operational requirements.',
+            'We execute our projects with precision and professionalism, ensuring compliance with applicable regulations and standards. Quality guides every operational stage, while flexibility enables us to respond to changing market conditions and project needs.',
           accent: '#3AA8BC',
           tags: ['Compliance', 'Quality', 'Professionalism'],
         },
