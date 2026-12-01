@@ -48,7 +48,7 @@ const Home = () => {
 
   const portfolioStatus = [
     { value: '1', label: isEn ? 'Active Projects' : 'مشاريع قائمة' },
-    { value: '2', label: isEn ? 'Projects Under Development' : 'قيد التطوير', isHighlight: true },
+    { value: '3', label: isEn ? 'Projects Under Development' : 'قيد التطوير', isHighlight: true },
     { value: '0', label: isEn ? 'Projects in Expansion' : 'مرحلة التوسع' },
   ];
 
