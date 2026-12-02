@@ -558,7 +558,8 @@
   perspective: 2200px;
   perspective-origin: 50% 40%;
 }
-.ring {
+/* Not named `.ring`: that is also a Tailwind utility, which adds a 1px outline (a visible vertical line here). */
+.project-ring {
   width: 0;
   transform-style: preserve-3d;
 }

@@ -24,6 +24,8 @@ const ProjectCard = ({ project, index }) => {
   const rgb = rgbArr.join(', ');
   const ink = deepen(rgbArr, luminance(rgbArr) > 0.6 ? 0.55 : 0.2);
   const hasCover = Boolean(project.cover);
+  const { logoImage } = project;
+  const showLogo = hovered && Boolean(logoImage);
 
   return (
     <div
@@ -120,16 +122,32 @@ const ProjectCard = ({ project, index }) => {
           <div
             className="psc-logo-ring"
             style={hovered ? {
-              borderColor: 'transparent',
-              background: `linear-gradient(135deg, ${color}, ${color}bb)`,
+              borderColor: logoImage ? 'rgba(255,255,255,0.95)' : 'transparent',
+              background: logoImage ? logoImage.bg : `linear-gradient(135deg, ${color}, ${color}bb)`,
               transform: 'scale(1.12) translateZ(60px)',
               boxShadow: `0 15px 40px -5px rgba(${rgb},0.55), 0 0 0 6px rgba(${rgb},0.15)`,
             } : hasCover ? { boxShadow: '0 12px 30px -10px rgba(10,22,40,0.45)', borderColor: 'rgba(255,255,255,0.9)' } : undefined}
           >
+            {logoImage && (
+              <div
+                className="pointer-events-none absolute inset-0 rounded-full"
+                aria-hidden="true"
+                style={{
+                  backgroundColor: logoImage.bg,
+                  backgroundImage: `url("${logoImage.src}")`,
+                  backgroundSize: logoImage.size,
+                  backgroundPosition: logoImage.position,
+                  backgroundRepeat: 'no-repeat',
+                  opacity: showLogo ? 1 : 0,
+                  transition: 'opacity 0.5s ease',
+                }}
+              />
+            )}
             <span
-              className={`${isEn ? 'text-lg md:text-xl tracking-wider' : project.logoSize} font-bold text-center leading-tight whitespace-pre-line font-latin transition-colors duration-500`}
+              className={`${isEn ? 'text-lg md:text-xl tracking-wider' : project.logoSize} relative font-bold text-center leading-tight whitespace-pre-line font-latin transition-[color,opacity] duration-500`}
               style={{
-                color: hovered ? (luminance(rgbArr) > 0.6 ? '#0A1628' : '#ffffff') : undefined,
+                color: hovered && !logoImage ? (luminance(rgbArr) > 0.6 ? '#0A1628' : '#ffffff') : undefined,
+                opacity: showLogo ? 0 : 1,
                 textShadow: 'none',
               }}
             >

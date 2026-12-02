@@ -1,4 +1,7 @@
 // `pos` is a percentage position on the Hail map plane; `icon` maps to a lucide icon in MapPin.
+// `logoImage` is the brand logo shown inside the card's circle on hover. `size` and `position` are CSS
+// background values that zoom past the logo file's empty margins so the mark fills the circle;
+// `bg` matches the logo file's own background so the circle edges blend in.
 import bakeologyProjectImage from '../../Screenshot_1128.png';
 
 export const projects = [
@@ -8,6 +11,7 @@ export const projects = [
     nameEn: 'Bakeology Shop',
     logo: 'بيكولوجي شوب',
     logoSize: 'text-xl font-bold',
+    logoImage: { src: '/logos/1_backeology.jpg', bg: '#ffffff', size: '81.1%', position: '50% 40.7%' },
     category: 'متجر مخبوزات وحلويات',
     categoryEn: 'Bakery & Sweets Shop',
     shortDesc: 'متجر مخبوزات وحلويات',
@@ -31,6 +35,7 @@ export const projects = [
     nameEn: 'HAJISS',
     logo: 'هاجس',
     logoSize: 'text-3xl font-bold',
+    logoImage: { src: '/logos/2_hajiss.jpeg', bg: '#ffffff', size: '137.8%', position: '46.9% 38.8%' },
     category: 'قهوة مختصة',
     categoryEn: 'Specialty Coffee',
     shortDesc: 'قهوة مختصة',
@@ -56,6 +61,7 @@ export const projects = [
     nameEn: 'GHALIA',
     logo: 'غالية',
     logoSize: 'text-2xl font-bold',
+    logoImage: { src: '/logos/3_ghalia.jpeg', bg: '#e8dac4', size: '128.8%', position: '52.7% 44.2%' },
     category: 'ضيافة ومطاعم',
     categoryEn: 'Hospitality & Restaurant',
     shortDesc: 'ضيافة ومطاعم',
@@ -79,6 +85,7 @@ export const projects = [
     nameEn: 'Dani Square',
     logo: 'داني سكوير',
     logoSize: 'text-2xl font-bold',
+    logoImage: { src: '/logos/4_dani_square.jpg', bg: '#f4f3ed', size: '102.6%', position: '106.2% 52.8%' },
     category: 'مشروع تجاري متعدد الاستخدامات',
     categoryEn: 'Mixed-Use Commercial',
     shortDesc: 'مشروع تجاري متعدد الاستخدامات',
