@@ -63,6 +63,7 @@ const ProjectRing = ({ projects, onOpen }) => {
     return projects;
   }, [projects]);
   const radius = ringRadius(extendedProjects.length);
+  const footprint = 2 * radius + CARD_W; // widest the ring can appear on screen
 
   useAnimationFrame((_, delta) => {
     if (paused || !inView || drag.current.active || reduce || !isWide) return;
@@ -111,11 +112,14 @@ const ProjectRing = ({ projects, onOpen }) => {
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
     >
-      {/* Floor reflection */}
-      <div className="absolute left-1/2 bottom-6 -translate-x-1/2 w-[900px] h-[140px] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(46,139,156,0.22),transparent_70%)] blur-xl" />
+      {/* Floor reflection, sized to the ring so it stays under the cards */}
       <div
-        className="absolute left-1/2 bottom-10 w-[1000px] h-[260px] rounded-[50%] border border-accent/15"
-        style={{ transform: 'translateX(-50%) rotateX(78deg)' }}
+        className="absolute left-1/2 bottom-6 -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(46,139,156,0.22),transparent_70%)] blur-xl"
+        style={{ width: footprint * 0.8, height: footprint * 0.125 }}
+      />
+      <div
+        className="absolute left-1/2 bottom-10 rounded-[50%] border border-accent/15"
+        style={{ width: footprint * 0.88, height: footprint * 0.23, transform: 'translateX(-50%) rotateX(78deg)' }}
       />
 
       <motion.div
