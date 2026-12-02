@@ -6,10 +6,13 @@ import { useMediaQuery } from './fx/useCanHover';
 import { useLanguage } from '../context/LanguageContext';
 
 const CARD_W = 340;
-const RADIUS = 400; // Reduced radius brings cards much closer together
+const CARD_GAP = 40; // space between the edges of neighbouring cards around the ring
 const AUTO_SPEED = 0.012; // degrees per ms
 
-const RingCard = ({ project, index, count, rotation, onOpen, dragMoved }) => {
+// The radius at which neighbouring cards sit CARD_GAP apart, so spacing stays the same for any number of cards.
+const ringRadius = (count) => Math.round((CARD_W + CARD_GAP) / (2 * Math.tan(Math.PI / count)));
+
+const RingCard = ({ project, index, count, radius, rotation, onOpen, dragMoved }) => {
   const base = (360 / count) * index;
   const facing = useTransform(rotation, (r) => Math.cos(((base - r) * Math.PI) / 180));
   const opacity = useTransform(facing, [-1, 0, 1], [0.06, 0.3, 1]);
@@ -22,7 +25,7 @@ const RingCard = ({ project, index, count, rotation, onOpen, dragMoved }) => {
         width: CARD_W,
         left: '50%',
         marginLeft: -CARD_W / 2,
-        transform: `rotateY(${base}deg) translateZ(${RADIUS}px)`,
+        transform: `rotateY(${base}deg) translateZ(${radius}px)`,
         opacity,
         pointerEvents,
       }}
@@ -59,6 +62,7 @@ const ProjectRing = ({ projects, onOpen }) => {
     }
     return projects;
   }, [projects]);
+  const radius = ringRadius(extendedProjects.length);
 
   useAnimationFrame((_, delta) => {
     if (paused || !inView || drag.current.active || reduce || !isWide) return;
@@ -116,7 +120,7 @@ const ProjectRing = ({ projects, onOpen }) => {
 
       <motion.div
         className="project-ring absolute left-1/2 top-8 h-[500px]"
-        style={{ rotateX: -6, rotateY: ringRotate, z: -RADIUS }}
+        style={{ rotateX: -6, rotateY: ringRotate, z: -radius }}
       >
         {extendedProjects.map((project, index) => (
           <RingCard
@@ -124,6 +128,7 @@ const ProjectRing = ({ projects, onOpen }) => {
             project={project}
             index={index}
             count={extendedProjects.length}
+            radius={radius}
             rotation={rotation}
             onOpen={onOpen}
             dragMoved={dragMoved}
