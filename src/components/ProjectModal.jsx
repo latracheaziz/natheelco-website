@@ -123,7 +123,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
           {/* Modal Content - 3D Transform Container */}
           <motion.div
             ref={cardRef}
-            className="relative z-10 my-auto w-full max-w-6xl bg-white/95 rounded-[2rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(10,22,40,0.6),0_0_0_1px_rgba(95,212,230,0.15)] flex flex-col md:flex-row backdrop-blur-md"
+            className={`relative z-10 my-auto w-full ${compact ? 'max-w-7xl' : 'max-w-6xl'} bg-white/95 rounded-[2rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(10,22,40,0.6),0_0_0_1px_rgba(95,212,230,0.15)] flex flex-col md:flex-row backdrop-blur-md`}
             initial={{ opacity: 0, scale: 0.8, rotateX: 30, rotateY: -20, y: 100 }}
             animate={{ opacity: 1, scale: 1, rotateX: 0, rotateY: 0, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, rotateX: 20, rotateY: 20, y: -100 }}
@@ -147,7 +147,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
             </motion.button>
 
             {/* Image Column with 3D Parallax Inside */}
-            <div className={`w-full ${compact ? 'md:w-2/5' : 'md:w-1/2'} relative h-[300px] sm:h-[400px] md:h-auto md:min-h-[600px] bg-primary overflow-hidden`} style={{ transformStyle: 'preserve-3d' }}>
+            <div className={`w-full ${compact ? 'md:w-[36%]' : 'md:w-1/2 md:min-h-[600px]'} relative h-[300px] sm:h-[400px] md:h-auto bg-primary overflow-hidden`} style={{ transformStyle: 'preserve-3d' }}>
               <motion.img
                 src={project.image || '/slides/office.jpg'}
                 alt={displayName}
@@ -181,32 +181,35 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
 
             {/* Content Column */}
             <motion.div
-              className={`w-full ${compact ? 'md:w-3/5 p-7 md:p-9 lg:p-12' : 'md:w-1/2 p-8 md:p-14 lg:p-16'} flex flex-col justify-center relative`}
+              className={`w-full ${compact ? 'md:w-[64%] p-6 md:px-8 md:py-7 lg:px-10' : 'md:w-1/2 p-8 md:p-14 lg:p-16'} flex flex-col justify-center relative`}
               style={{ transformStyle: 'preserve-3d' }}
               variants={contentVariants}
               initial="hidden"
               animate="visible"
             >
-              <motion.div className={compact ? 'mb-4' : 'mb-6'} style={{ translateZ: 40 }} variants={itemVariants}>
-                <span className={`inline-block px-5 py-2 bg-accent/10 text-accent rounded-full text-sm font-bold tracking-widest ${compact ? 'mb-4' : 'mb-6'} border border-accent/20 shadow-sm`}>
+              <motion.div className={compact ? 'mb-3' : 'mb-6'} style={{ translateZ: 40 }} variants={itemVariants}>
+                <span className={`inline-block bg-accent/10 text-accent rounded-full font-bold tracking-widest border border-accent/20 shadow-sm ${compact ? 'px-4 py-1 text-xs mb-2' : 'px-5 py-2 text-sm mb-6'}`}>
                   {displayCategory}
                 </span>
-                <h2 className={`${compact ? 'text-3xl md:text-4xl lg:text-5xl' : 'text-4xl md:text-5xl lg:text-6xl'} font-heading font-[900] text-primary mb-2 leading-tight`}>
-                  {isEn ? project.nameEn : project.nameAr}
-                </h2>
-                <h3 className={`${compact ? 'text-xl md:text-2xl' : 'text-2xl md:text-3xl'} font-latin font-black text-transparent bg-clip-text bg-gradient-to-r from-text-muted/40 to-accent tracking-widest uppercase`}>
-                  {project.nameEn}
-                </h3>
+                {/* Compact mode puts the Arabic and Latin names on one line */}
+                <div className={compact ? 'flex flex-wrap items-baseline gap-x-4' : undefined}>
+                  <h2 className={`${compact ? 'text-3xl md:text-4xl' : 'text-4xl md:text-5xl lg:text-6xl mb-2'} font-heading font-[900] text-primary leading-tight`}>
+                    {isEn ? project.nameEn : project.nameAr}
+                  </h2>
+                  <h3 className={`${compact ? 'text-lg md:text-xl' : 'text-2xl md:text-3xl'} font-latin font-black text-transparent bg-clip-text bg-gradient-to-r from-text-muted/40 to-accent tracking-widest uppercase`}>
+                    {project.nameEn}
+                  </h3>
+                </div>
               </motion.div>
 
               <motion.div
-                className={`w-16 h-1.5 bg-gradient-to-l from-accent to-accent-light rounded-full ${compact ? 'my-5' : 'my-8'} shadow-[0_0_15px_rgba(46,139,156,0.5)] origin-right`}
+                className={`w-16 h-1.5 bg-gradient-to-l from-accent to-accent-light rounded-full ${compact ? 'mb-4' : 'my-8'} shadow-[0_0_15px_rgba(46,139,156,0.5)] origin-right`}
                 style={{ translateZ: 20 }}
                 variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 0.8, ease } } }}
               />
 
               <motion.p
-                className={`text-text-secondary leading-relaxed ${compact ? 'text-base md:text-lg font-semibold mb-6' : 'text-lg md:text-xl font-medium mb-12'}`}
+                className={`text-text-secondary leading-relaxed ${compact ? 'text-[15px] md:text-base font-semibold mb-4' : 'text-lg md:text-xl font-medium mb-12'}`}
                 style={{ translateZ: 30 }}
                 variants={itemVariants}
               >
@@ -214,17 +217,17 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
               </motion.p>
 
               {displaySections.length > 0 && (
-                <motion.div className="space-y-4 mb-8" style={{ translateZ: 30 }} variants={itemVariants}>
+                <motion.div className="grid lg:grid-cols-2 gap-x-8 gap-y-3 mb-5" style={{ translateZ: 30 }} variants={itemVariants}>
                   {displaySections.map((section) => (
                     <div key={section.title}>
-                      <h4 className="text-accent font-heading font-extrabold text-[15px] md:text-base mb-1">{section.title}</h4>
+                      <h4 className="text-accent font-heading font-extrabold text-[15px] mb-1">{section.title}</h4>
                       {section.body && (
-                        <p className="text-text-secondary text-sm md:text-[15px] leading-relaxed font-medium">{section.body}</p>
+                        <p className="text-text-secondary text-sm leading-relaxed font-medium">{section.body}</p>
                       )}
                       {section.items && (
-                        <ul className="space-y-1">
+                        <ul className="space-y-0.5">
                           {section.items.map((item) => (
-                            <li key={item.name} className="flex gap-3 text-text-secondary text-sm md:text-[15px] leading-relaxed font-medium">
+                            <li key={item.name} className="flex gap-2.5 text-text-secondary text-sm leading-relaxed font-medium">
                               <span className="mt-[0.7em] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
                               <span>
                                 <strong className="text-primary font-bold">{item.name}</strong> — {item.desc}
@@ -238,33 +241,36 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 </motion.div>
               )}
 
-              <motion.div className={`grid grid-cols-3 ${compact ? 'gap-3 md:gap-4 mb-8' : 'gap-4 md:gap-6 mb-12'}`} style={{ translateZ: 50 }} variants={itemVariants}>
-                {stats.map((s) => (
-                  <div
-                    key={s.label}
-                    className={`relative glass-light rounded-2xl ${compact ? 'p-3 md:p-4' : 'p-4 md:p-5'} overflow-hidden group/stat hover:-translate-y-1 transition-transform duration-500`}
+              {/* Compact mode puts the stats and the button on one row; otherwise this wrapper has no box */}
+              <div className={compact ? 'flex flex-col lg:flex-row gap-3' : 'contents'} style={{ transformStyle: 'preserve-3d' }}>
+                <motion.div className={`grid grid-cols-3 ${compact ? 'gap-3 lg:flex-1' : 'gap-4 md:gap-6 mb-12'}`} style={{ translateZ: 50 }} variants={itemVariants}>
+                  {stats.map((s) => (
+                    <div
+                      key={s.label}
+                      className={`relative glass-light rounded-2xl ${compact ? 'px-3 py-2.5' : 'p-4 md:p-5'} overflow-hidden group/stat hover:-translate-y-1 transition-transform duration-500`}
+                    >
+                      <div className="absolute -top-6 -left-6 w-16 h-16 rounded-full bg-accent/15 blur-xl group-hover/stat:bg-accent/30 transition-colors" />
+                      <p className={`relative text-[11px] text-text-muted font-bold uppercase tracking-widest ${compact ? 'mb-1' : 'mb-2'}`}>{s.label}</p>
+                      <p className={`relative text-primary font-black ${compact ? 'text-sm md:text-base' : 'text-sm md:text-lg'}`}>{s.value}</p>
+                    </div>
+                  ))}
+                </motion.div>
+
+                <motion.div className={compact ? 'lg:w-56 shrink-0' : 'mt-auto'} style={{ translateZ: 60 }} variants={itemVariants}>
+                  <button
+                    onClick={onClose}
+                    className={`group relative flex items-center justify-center w-full ${compact ? 'h-full gap-3 py-3.5 text-base' : 'gap-4 py-5 text-xl'} bg-primary text-white rounded-2xl font-bold transition-all duration-500 overflow-hidden shadow-[0_20px_40px_-15px_rgba(10,22,40,0.6)]`}
                   >
-                    <div className="absolute -top-6 -left-6 w-16 h-16 rounded-full bg-accent/15 blur-xl group-hover/stat:bg-accent/30 transition-colors" />
-                    <p className="relative text-[11px] text-text-muted font-bold uppercase tracking-widest mb-2">{s.label}</p>
-                    <p className="relative text-primary font-black text-sm md:text-lg">{s.value}</p>
-                  </div>
-                ))}
-              </motion.div>
+                    {/* Dynamic background sweep */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-accent via-primary-light to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-              <motion.div className="mt-auto" style={{ translateZ: 60 }} variants={itemVariants}>
-                <button
-                  onClick={onClose}
-                  className={`group relative flex items-center justify-center gap-4 w-full ${compact ? 'py-4 text-lg' : 'py-5 text-xl'} bg-primary text-white rounded-2xl font-bold transition-all duration-500 overflow-hidden shadow-[0_20px_40px_-15px_rgba(10,22,40,0.6)]`}
-                >
-                  {/* Dynamic background sweep */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-accent via-primary-light to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                  <span className="relative z-10">{isEn ? 'Explore Venture' : 'استكشف المشروع'}</span>
-                  <div className="relative z-10 w-10 h-10 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-white group-hover:text-primary transition-all duration-500">
-                    <ArrowUpLeft size={20} className="group-hover:-translate-y-0.5 group-hover:-translate-x-0.5 transition-transform" />
-                  </div>
-                </button>
-              </motion.div>
+                    <span className="relative z-10">{isEn ? 'Explore Venture' : 'استكشف المشروع'}</span>
+                    <div className={`relative z-10 ${compact ? 'w-8 h-8' : 'w-10 h-10'} bg-white/20 rounded-full flex items-center justify-center group-hover:bg-white group-hover:text-primary transition-all duration-500`}>
+                      <ArrowUpLeft size={compact ? 18 : 20} className="group-hover:-translate-y-0.5 group-hover:-translate-x-0.5 transition-transform" />
+                    </div>
+                  </button>
+                </motion.div>
+              </div>
             </motion.div>
           </motion.div>
         </motion.div>
