@@ -90,8 +90,54 @@ export const projects = [
     categoryEn: 'Urban Destination',
     shortDesc: 'وجهة حضرية عصرية على طريق الملك عبدالعزيز في حائل',
     shortDescEn: 'A contemporary urban destination on King Abdulaziz Road in Hail',
-    description: 'وجهة حضرية عصرية على طريق الملك عبدالعزيز في حائل، تجمع بين التصميم المدروس بعناية، ومجموعة مختارة من العلامات التجارية، وتجربة مجتمعية نابضة بالحياة. يقع داني سكوير في حي الزبارة بالقرب من ملعب حائل الرياضي، ويضم أربع واجهات ومواقف سيارات مخصصة لزواره، ومن علاماته التجارية: هاجس كافيه، وبيكولوجي، وغالية.',
-    descriptionEn: 'A contemporary urban destination on King Abdulaziz Road in Hail, Dani Square brings together thoughtful design, a curated mix of tenants, and a vibrant community experience. Located in Al Zibarah District near Hail Sports Stadium, it features four frontages and dedicated parking, with tenants including Hajiss Café, Bakeology, and Ghalia.',
+    description: 'وجهة حضرية عصرية على طريق الملك عبدالعزيز في حائل، تجمع بين التصميم المدروس بعناية، ومجموعة مختارة من العلامات التجارية، وتجربة مجتمعية نابضة بالحياة.',
+    descriptionEn: 'A contemporary urban destination on King Abdulaziz Road in Hail, Dani Square brings together thoughtful design, a curated mix of tenants, and a vibrant community experience.',
+    // Extra headed sections shown in the project modal under the description.
+    // Each section has either a `body` paragraph or a list of `items` ({ name, desc }).
+    sections: [
+      {
+        title: 'ضمن منظومة نثيل',
+        body: 'يندرج المشروع ضمن منظومة نثيل، الشركة السعودية التي تعمل على تحويل الأفكار الواعدة إلى مشاريع منظمة وقابلة للتوسع، مستندةً إلى خبرة تتجاوز 30 عامًا في حائل.',
+      },
+      {
+        title: 'وجهة لحائل',
+        body: 'صُمّم داني سكوير ليكون إحدى أبرز الوجهات الحضرية في حائل، حيث يلتقي التصميم المعماري المدروس بالموقع الاستراتيجي وتجربة الزائر المميزة. ويشكّل وجهة تجارية واجتماعية تستقطب السكان والمهنيين والزوار على مدار اليوم.',
+      },
+      {
+        title: 'العلامات التجارية',
+        items: [
+          { name: 'هاجس كافيه', desc: 'مقهى وخدمات توريد ومتجر إلكتروني' },
+          { name: 'بيكولوجي', desc: 'وجبات البرنش والكرواسون الفرنسي' },
+          { name: 'غالية', desc: 'الحلويات والمعجنات' },
+        ],
+      },
+      {
+        title: 'الموقع وسهولة الوصول',
+        body: 'يقع داني سكوير في حي الزبارة على طريق الملك عبدالعزيز، أحد أكثر المناطق التجارية حيويةً في حائل. ويتمتع بواجهة مباشرة على طريق الملك عبدالعزيز وبالقرب من ملعب حائل الرياضي، كما يضم أربع واجهات ومواقف سيارات مخصصة لزواره.',
+      },
+    ],
+    sectionsEn: [
+      {
+        title: 'Part of the Natheel ecosystem',
+        body: 'The project is part of Natheel, a Saudi company that transforms promising ideas into well-structured, scalable ventures, drawing on more than 30 years of experience in Hail.',
+      },
+      {
+        title: 'A destination for Hail',
+        body: 'Designed to become one of Hail’s leading urban destinations, Dani Square combines considered architecture, a strategic location, and a welcoming visitor experience. It serves as a commercial and social hub, attracting residents, professionals, and visitors throughout the day.',
+      },
+      {
+        title: 'Tenant mix',
+        items: [
+          { name: 'Hajiss Café', desc: 'café, supply services, and online store' },
+          { name: 'Bakeology', desc: 'brunch and French croissants' },
+          { name: 'Ghalia', desc: 'sweets and pastries' },
+        ],
+      },
+      {
+        title: 'Location and access',
+        body: 'Located in Al Zibarah District on King Abdulaziz Road, one of Hail’s busiest commercial corridors, Dani Square benefits from direct road frontage and close proximity to Hail Sports Stadium. The development features four frontages and dedicated parking.',
+      },
+    ],
     year: '2027',
     status: 'قيد التطوير',
     statusEn: 'Under Development',

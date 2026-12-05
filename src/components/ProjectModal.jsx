@@ -87,6 +87,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
   const displayName = isEn ? project.nameEn : project.nameAr;
   const displayCategory = isEn ? (project.categoryEn ?? project.category) : project.category;
   const displayDescription = isEn ? (project.descriptionEn ?? project.description) : project.description;
+  const displaySections = (isEn ? (project.sectionsEn ?? project.sections) : project.sections) ?? [];
 
   return createPortal(
     <AnimatePresence>
@@ -202,9 +203,38 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 0.8, ease } } }}
               />
 
-              <motion.p className="text-text-secondary text-lg md:text-xl leading-relaxed mb-12 font-medium" style={{ translateZ: 30 }} variants={itemVariants}>
+              <motion.p
+                className={`text-text-secondary text-lg md:text-xl leading-relaxed font-medium ${displaySections.length ? 'mb-8' : 'mb-12'}`}
+                style={{ translateZ: 30 }}
+                variants={itemVariants}
+              >
                 {displayDescription}
               </motion.p>
+
+              {displaySections.length > 0 && (
+                <motion.div className="space-y-7 mb-12" style={{ translateZ: 30 }} variants={itemVariants}>
+                  {displaySections.map((section) => (
+                    <div key={section.title}>
+                      <h4 className="text-accent font-heading font-bold text-base md:text-lg mb-2">{section.title}</h4>
+                      {section.body && (
+                        <p className="text-text-secondary text-base md:text-lg leading-relaxed">{section.body}</p>
+                      )}
+                      {section.items && (
+                        <ul className="space-y-2">
+                          {section.items.map((item) => (
+                            <li key={item.name} className="flex gap-3 text-text-secondary text-base md:text-lg leading-relaxed">
+                              <span className="mt-[0.7em] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                              <span>
+                                <strong className="text-primary font-bold">{item.name}</strong> — {item.desc}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </motion.div>
+              )}
 
               <motion.div className="grid grid-cols-3 gap-4 md:gap-6 mb-12" style={{ translateZ: 50 }} variants={itemVariants}>
                 {stats.map((s) => (
