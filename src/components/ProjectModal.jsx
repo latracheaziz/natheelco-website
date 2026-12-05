@@ -88,6 +88,8 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
   const displayCategory = isEn ? (project.categoryEn ?? project.category) : project.category;
   const displayDescription = isEn ? (project.descriptionEn ?? project.description) : project.description;
   const displaySections = (isEn ? (project.sectionsEn ?? project.sections) : project.sections) ?? [];
+  // Long-copy projects get a wider text column and tighter type so the modal stays short.
+  const compact = displaySections.length > 0;
 
   return createPortal(
     <AnimatePresence>
@@ -145,7 +147,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
             </motion.button>
 
             {/* Image Column with 3D Parallax Inside */}
-            <div className="w-full md:w-1/2 relative h-[300px] sm:h-[400px] md:h-auto md:min-h-[600px] bg-primary overflow-hidden" style={{ transformStyle: 'preserve-3d' }}>
+            <div className={`w-full ${compact ? 'md:w-2/5' : 'md:w-1/2'} relative h-[300px] sm:h-[400px] md:h-auto md:min-h-[600px] bg-primary overflow-hidden`} style={{ transformStyle: 'preserve-3d' }}>
               <motion.img
                 src={project.image || '/slides/office.jpg'}
                 alt={displayName}
@@ -179,32 +181,32 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
 
             {/* Content Column */}
             <motion.div
-              className="w-full md:w-1/2 p-8 md:p-14 lg:p-16 flex flex-col justify-center relative"
+              className={`w-full ${compact ? 'md:w-3/5 p-7 md:p-9 lg:p-12' : 'md:w-1/2 p-8 md:p-14 lg:p-16'} flex flex-col justify-center relative`}
               style={{ transformStyle: 'preserve-3d' }}
               variants={contentVariants}
               initial="hidden"
               animate="visible"
             >
-              <motion.div className="mb-6" style={{ translateZ: 40 }} variants={itemVariants}>
-                <span className="inline-block px-5 py-2 bg-accent/10 text-accent rounded-full text-sm font-bold tracking-widest mb-6 border border-accent/20 shadow-sm">
+              <motion.div className={compact ? 'mb-4' : 'mb-6'} style={{ translateZ: 40 }} variants={itemVariants}>
+                <span className={`inline-block px-5 py-2 bg-accent/10 text-accent rounded-full text-sm font-bold tracking-widest ${compact ? 'mb-4' : 'mb-6'} border border-accent/20 shadow-sm`}>
                   {displayCategory}
                 </span>
-                <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-[900] text-primary mb-2 leading-tight">
+                <h2 className={`${compact ? 'text-3xl md:text-4xl lg:text-5xl' : 'text-4xl md:text-5xl lg:text-6xl'} font-heading font-[900] text-primary mb-2 leading-tight`}>
                   {isEn ? project.nameEn : project.nameAr}
                 </h2>
-                <h3 className="text-2xl md:text-3xl font-latin font-black text-transparent bg-clip-text bg-gradient-to-r from-text-muted/40 to-accent tracking-widest uppercase">
+                <h3 className={`${compact ? 'text-xl md:text-2xl' : 'text-2xl md:text-3xl'} font-latin font-black text-transparent bg-clip-text bg-gradient-to-r from-text-muted/40 to-accent tracking-widest uppercase`}>
                   {project.nameEn}
                 </h3>
               </motion.div>
 
               <motion.div
-                className="w-16 h-1.5 bg-gradient-to-l from-accent to-accent-light rounded-full my-8 shadow-[0_0_15px_rgba(46,139,156,0.5)] origin-right"
+                className={`w-16 h-1.5 bg-gradient-to-l from-accent to-accent-light rounded-full ${compact ? 'my-5' : 'my-8'} shadow-[0_0_15px_rgba(46,139,156,0.5)] origin-right`}
                 style={{ translateZ: 20 }}
                 variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 0.8, ease } } }}
               />
 
               <motion.p
-                className={`text-text-secondary text-lg md:text-xl leading-relaxed font-medium ${displaySections.length ? 'mb-8' : 'mb-12'}`}
+                className={`text-text-secondary leading-relaxed ${compact ? 'text-base md:text-lg font-semibold mb-6' : 'text-lg md:text-xl font-medium mb-12'}`}
                 style={{ translateZ: 30 }}
                 variants={itemVariants}
               >
@@ -212,17 +214,17 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
               </motion.p>
 
               {displaySections.length > 0 && (
-                <motion.div className="space-y-7 mb-12" style={{ translateZ: 30 }} variants={itemVariants}>
+                <motion.div className="space-y-4 mb-8" style={{ translateZ: 30 }} variants={itemVariants}>
                   {displaySections.map((section) => (
                     <div key={section.title}>
-                      <h4 className="text-accent font-heading font-bold text-base md:text-lg mb-2">{section.title}</h4>
+                      <h4 className="text-accent font-heading font-extrabold text-[15px] md:text-base mb-1">{section.title}</h4>
                       {section.body && (
-                        <p className="text-text-secondary text-base md:text-lg leading-relaxed">{section.body}</p>
+                        <p className="text-text-secondary text-sm md:text-[15px] leading-relaxed font-medium">{section.body}</p>
                       )}
                       {section.items && (
-                        <ul className="space-y-2">
+                        <ul className="space-y-1">
                           {section.items.map((item) => (
-                            <li key={item.name} className="flex gap-3 text-text-secondary text-base md:text-lg leading-relaxed">
+                            <li key={item.name} className="flex gap-3 text-text-secondary text-sm md:text-[15px] leading-relaxed font-medium">
                               <span className="mt-[0.7em] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
                               <span>
                                 <strong className="text-primary font-bold">{item.name}</strong> — {item.desc}
@@ -236,11 +238,11 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 </motion.div>
               )}
 
-              <motion.div className="grid grid-cols-3 gap-4 md:gap-6 mb-12" style={{ translateZ: 50 }} variants={itemVariants}>
+              <motion.div className={`grid grid-cols-3 ${compact ? 'gap-3 md:gap-4 mb-8' : 'gap-4 md:gap-6 mb-12'}`} style={{ translateZ: 50 }} variants={itemVariants}>
                 {stats.map((s) => (
                   <div
                     key={s.label}
-                    className="relative glass-light rounded-2xl p-4 md:p-5 overflow-hidden group/stat hover:-translate-y-1 transition-transform duration-500"
+                    className={`relative glass-light rounded-2xl ${compact ? 'p-3 md:p-4' : 'p-4 md:p-5'} overflow-hidden group/stat hover:-translate-y-1 transition-transform duration-500`}
                   >
                     <div className="absolute -top-6 -left-6 w-16 h-16 rounded-full bg-accent/15 blur-xl group-hover/stat:bg-accent/30 transition-colors" />
                     <p className="relative text-[11px] text-text-muted font-bold uppercase tracking-widest mb-2">{s.label}</p>
@@ -252,7 +254,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
               <motion.div className="mt-auto" style={{ translateZ: 60 }} variants={itemVariants}>
                 <button
                   onClick={onClose}
-                  className="group relative flex items-center justify-center gap-4 w-full py-5 bg-primary text-white rounded-2xl font-bold text-xl transition-all duration-500 overflow-hidden shadow-[0_20px_40px_-15px_rgba(10,22,40,0.6)]"
+                  className={`group relative flex items-center justify-center gap-4 w-full ${compact ? 'py-4 text-lg' : 'py-5 text-xl'} bg-primary text-white rounded-2xl font-bold transition-all duration-500 overflow-hidden shadow-[0_20px_40px_-15px_rgba(10,22,40,0.6)]`}
                 >
                   {/* Dynamic background sweep */}
                   <div className="absolute inset-0 bg-gradient-to-r from-accent via-primary-light to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
